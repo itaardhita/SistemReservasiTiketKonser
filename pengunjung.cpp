@@ -24,6 +24,27 @@ void insertLastPengunjung(ListPengunjung &L, adrPengunjung P) {
     }
 }
 
+// Delete pengunjung P dari single linked list (pakai pointer bantu di belakang)
+void deletePengunjung(ListPengunjung &L, adrPengunjung P) {
+    if (P == NULL || L.first == NULL) {
+        return;
+    }
+    if (L.first == P) {                         // elemen pertama
+        L.first = P->next;
+    } else {
+        adrPengunjung prec = L.first;
+        while (prec != NULL && prec->next != P) {
+            prec = prec->next;
+        }
+        if (prec == NULL) {                     // P tidak ada di list
+            return;
+        }
+        prec->next = P->next;
+    }
+    P->next = NULL;
+    delete P;
+}
+
 adrPengunjung findPengunjung(ListPengunjung L, string id) {
     adrPengunjung P = L.first;
     while (P != NULL) {

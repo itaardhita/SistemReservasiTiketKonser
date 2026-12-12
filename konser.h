@@ -33,6 +33,9 @@ struct ListKonser {
 void createListKonser(ListKonser &L);
 adrKonser createElmKonser(infotypeKonser x);
 void insertLastKonser(ListKonser &L, adrKonser P);   // spek (a)
+// spek (d): melepas P dari list (first/last/tengah/satu elemen) lalu dealokasi.
+// Relasi yang menunjuk ke P harus sudah dihapus lebih dulu (lihat relasi.h).
+void deleteKonser(ListKonser &L, adrKonser P);
 adrKonser findKonser(ListKonser L, string id);       // spek (g)
 void showAllKonser(ListKonser L);                    // spek (j)
 

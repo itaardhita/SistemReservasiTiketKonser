@@ -28,6 +28,9 @@ struct ListPengunjung {
 void createListPengunjung(ListPengunjung &L);
 adrPengunjung createElmPengunjung(infotypePengunjung x);
 void insertLastPengunjung(ListPengunjung &L, adrPengunjung P);  // spek (b)
+// spek (e): melepas P dari list lalu dealokasi.
+// Relasi yang menunjuk ke P harus sudah dihapus lebih dulu (lihat relasi.h).
+void deletePengunjung(ListPengunjung &L, adrPengunjung P);
 adrPengunjung findPengunjung(ListPengunjung L, string id);      // spek (h)
 void showAllPengunjung(ListPengunjung L);                       // spek (k)
 

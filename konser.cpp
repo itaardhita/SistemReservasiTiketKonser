@@ -25,6 +25,29 @@ void insertLastKonser(ListKonser &L, adrKonser P) {
     }
 }
 
+// Delete konser P dari double linked list
+void deleteKonser(ListKonser &L, adrKonser P) {
+    if (P == NULL) {
+        return;
+    }
+    if (L.first == P && L.last == P) {          // satu-satunya elemen
+        L.first = NULL;
+        L.last = NULL;
+    } else if (L.first == P) {                  // elemen pertama
+        L.first = P->next;
+        L.first->prev = NULL;
+    } else if (L.last == P) {                   // elemen terakhir
+        L.last = P->prev;
+        L.last->next = NULL;
+    } else {                                    // elemen tengah
+        P->prev->next = P->next;
+        P->next->prev = P->prev;
+    }
+    P->next = NULL;
+    P->prev = NULL;
+    delete P;
+}
+
 // Cari konser berdasarkan ID, return NULL jika tidak ada
 adrKonser findKonser(ListKonser L, string id) {
     adrKonser P = L.first;
